@@ -12,14 +12,11 @@ import { SessionService } from '@/auth/session.service';
 import { DatabaseModule } from '@/database/database.module';
 import cookieParser from 'cookie-parser';
 import { makeWhatsapp } from '../../../../test/factories/make-whatsapp';
-import { StorageService } from '@/storage/storage.service';
 
 describe('Uptade Product Status (E2E)', () => {
   let app: INestApplication;
   let prisma: PrismaClient;
   let sessions: SessionService;
-  let storage: StorageService;
-  let uploadedPublicId: string | null = null;
 
   beforeAll(async () => {
     const moduleRef = await Test.createTestingModule({
@@ -51,17 +48,12 @@ describe('Uptade Product Status (E2E)', () => {
 
     prisma = app.get(PrismaService);
     sessions = moduleRef.get(SessionService);
-    storage = app.get(StorageService);
 
     await app.init();
     await prisma.$connect();
   });
 
   afterAll(async () => {
-    if (uploadedPublicId) {
-      await storage.delete(uploadedPublicId);
-    }
-
     await prisma.$disconnect();
     await app.close();
   });

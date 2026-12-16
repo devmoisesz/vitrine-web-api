@@ -27,7 +27,11 @@ describe('Change Password Service', () => {
 
     const userNewPassword = await usersRepository.items.find((item) => item.id === user.id)
 
-    const result = await compare('654321', userNewPassword?.password!)
+    if (!userNewPassword?.password) {
+      throw new Error('Expected the user password to be stored.');
+    }
+
+    const result = await compare('654321', userNewPassword.password);
 
     expect(result).toBeTruthy()
   });

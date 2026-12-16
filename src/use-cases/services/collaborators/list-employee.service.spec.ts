@@ -34,13 +34,13 @@ describe('List Employee Service', () => {
         userId: user1.id,
         storeId: store.id,
         role: 'FUNCIONARIO'
-    }),
+    });
 
     await collaboratorsRepository.create({
         userId: user2.id,
         storeId: store.id,
         role: 'FUNCIONARIO'
-    }),
+    });
 
     await collaboratorsRepository.create({
         userId: user3.id,
@@ -70,31 +70,31 @@ describe('List Employee Service', () => {
         userId: user1.id,
         storeId: store.id,
         role: 'FUNCIONARIO'
-    }),
+    });
 
     await collaboratorsRepository.create({
         userId: user2.id,
         storeId: store.id,
         role: 'FUNCIONARIO'
-    }),
+    });
 
     await collaboratorsRepository.create({
         userId: user3.id,
         storeId: store.id,
         role: 'FUNCIONARIO'
-    }),
+    });
 
     await collaboratorsRepository.create({
         userId: user4.id,
         storeId: store.id,
         role: 'FUNCIONARIO'
-    }),
+    });
 
     await collaboratorsRepository.create({
         userId: user5.id,
         storeId: store.id,
         role: 'FUNCIONARIO'
-    }),
+    });
 
     await collaboratorsRepository.create({
         userId: user6.id,
@@ -121,13 +121,13 @@ describe('List Employee Service', () => {
         userId: user1.id,
         storeId: store.id,
         role: 'FUNCIONARIO'
-    }),
+    });
 
     await collaboratorsRepository.create({
         userId: user2.id,
         storeId: store.id,
         role: 'PROPRIETARIO'
-    }),
+    });
 
     await collaboratorsRepository.create({
         userId: user3.id,

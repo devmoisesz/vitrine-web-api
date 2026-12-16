@@ -90,9 +90,9 @@ describe('List Employees (E2E)', () => {
       data: {
         userId: owner.id,
         storeId: store.id,
-        role: 'PROPRIETARIO'
+        role: 'PROPRIETARIO',
       },
-    }),
+    });
 
     await prisma.collaborator.create({
         data: {

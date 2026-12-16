@@ -81,7 +81,11 @@ describe('Change Password (E2E)', () => {
       },
     });
 
-    const newPassword = await compare('654321', userOnDatebase?.password!)
+    if (!userOnDatebase?.password) {
+      throw new Error('Expected the user password to be stored.');
+    }
+
+    const newPassword = await compare('654321', userOnDatebase.password);
 
     expect(newPassword).toBeTruthy();
   });
