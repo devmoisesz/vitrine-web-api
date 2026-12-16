@@ -274,6 +274,18 @@ export class PrismaProductsRepository implements ProductsRepository {
     });
   }
 
+  async findManyByIds(ids: string[]): Promise<Product[]> {
+    if (ids.length === 0) return [];
+
+    return this.prisma.product.findMany({
+      where: {
+        id: {
+          in: ids,
+        },
+      },
+    });
+  }
+
   async findByIdAndStoreSlug(id: string, storeSlug: string): Promise<Product | null> {
     if (!id || !storeSlug) return null;
 
