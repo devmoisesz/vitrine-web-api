@@ -28,6 +28,11 @@ export class ProductsInMemoryRepository implements ProductsRepository {
     return this.items.find((item) => item.id === id) ?? null;
   }
 
+  async findManyByIds(ids: string[]): Promise<Product[]> {
+    const requestedIds = new Set(ids);
+    return this.items.filter((item) => requestedIds.has(item.id));
+  }
+
   async findByIdAndStoreSlug(id: string, storeSlug: string): Promise<Product | null> {
     if (!id || !storeSlug) return null;
 

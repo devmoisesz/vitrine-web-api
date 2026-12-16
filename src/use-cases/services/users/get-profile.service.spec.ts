@@ -44,7 +44,7 @@ describe('Get Profile Service', () => {
     });
 
     expect(result.user_role).toEqual('Cliente');
-    expect(result.user_address).toBeNull
+    expect(result.user_address).toEqual([]);
   });
 
   it('should return admin data.', async () => {

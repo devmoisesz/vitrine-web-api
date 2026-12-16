@@ -39,11 +39,15 @@ export class RegisterOrderService {
       throw new BadRequestException('Unable to process the request.');
     }
 
+    const products = await this.productsRepository.findManyByIds(
+      items.map((item) => item.productId),
+    );
+    const productsById = new Map(products.map((product) => [product.id, product]));
     let total = 0;
     const orderItems: CreateOrderItemInput[] = [];
 
     for (const item of items) {
-      const product = await this.productsRepository.findById(item.productId);
+      const product = productsById.get(item.productId);
 
       if (!product || product.status === 'INATIVO') {
         throw new ConflictException('Unable to process the request.');

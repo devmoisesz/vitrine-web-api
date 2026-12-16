@@ -127,6 +127,7 @@ describe('Register Order Service', () => {
     );
 
     await makeCartItems(cartItemsRepository, cart.id, product2.id, 5);
+    const findManyByIds = vi.spyOn(productsRepository, 'findManyByIds');
 
     if (scenario === 'retry after failure') {
       vi.spyOn(ordersRepository, 'create').mockRejectedValueOnce(new Error('database failed'));
@@ -153,6 +154,8 @@ describe('Register Order Service', () => {
     expect(ordersRepository.items).toHaveLength(1)
     expect(ordersRepository.items[0].storeId).toEqual(store.id)
     expect(ordersRepository.items[0].userId).toEqual(user.id)
+    expect(findManyByIds).toHaveBeenCalledTimes(scenario === 'single' ? 1 : 2);
+    expect(findManyByIds).toHaveBeenCalledWith([product1.id, product2.id]);
   });
 
   it('should not be possible to place an order for a cart with no items.', async () => {

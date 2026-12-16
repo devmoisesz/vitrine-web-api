@@ -128,8 +128,8 @@ describe('List Cart Products Service', () => {
 
     await sut.execute(user.id, cartItem.id, 5, 'G');
 
-    (expect(cartItemsRepository.items[0].quantity).toEqual(5),
-      expect(cartItemsRepository.items[0].selectedSize).toEqual('G'));
+    expect(cartItemsRepository.items[0].quantity).toEqual(5);
+    expect(cartItemsRepository.items[0].selectedSize).toEqual('G');
   });
 
   it('should be possible to edit an item in the cart; if an item matching the change already exists, simply increase the quantity.', async () => {
