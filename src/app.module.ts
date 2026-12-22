@@ -2,7 +2,6 @@ import { Module } from '@nestjs/common';
 import { ConfigModule } from "@nestjs/config";
 import { envSchema } from './env/env';
 import { HttpModule } from './http/http.module';
-import { AuthModule } from './auth/auth.module';
 import { ThrottlerModule } from '@nestjs/throttler';
 import { ApiThrottlerGuard } from './auth/api-throttler.guard';
 import { APP_GUARD } from '@nestjs/core';
@@ -21,7 +20,6 @@ import { APP_GUARD } from '@nestjs/core';
       ignoreEnvFile: process.env.NODE_ENV === 'test',
     }),
     HttpModule,
-    AuthModule, 
   ],
   providers: [
     {
