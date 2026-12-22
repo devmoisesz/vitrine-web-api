@@ -1,11 +1,11 @@
 import { Module } from '@nestjs/common';
 import { StorageService } from './storage.service';
 import { CloudinaryStorageService } from './cloudinary/cloudinary-storage.service';
-import { EnvService } from '@/env/env.service';
+import { EnvModule } from '@/env/env.module';
 
 @Module({
+  imports: [EnvModule],
   providers: [
-    EnvService,
     {
       provide: StorageService,
       useClass: CloudinaryStorageService, 

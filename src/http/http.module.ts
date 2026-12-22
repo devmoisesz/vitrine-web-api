@@ -13,7 +13,6 @@ import { RegisterCollaboratorController } from './controllers/collaborators/regi
 import { RegisterStoreController } from './controllers/admin/register-store.controller';
 import { RegisterStoreService } from '@/use-cases/services/stores/register-store.service';
 import { RefreshTokenController } from './controllers/users/refresh-token.controller';
-import { EnvService } from '@/env/env.service';
 import { GetProfileService } from '@/use-cases/services/users/get-profile.service';
 import { GetProfileController } from './controllers/users/get-profile.controller';
 import { RegisterUserAddressController } from './controllers/users/register-user-address.controller';
@@ -119,9 +118,10 @@ import { DeleteStoreBannerService } from '@/use-cases/services/stores/delete-sto
 import { DeleteStoreBannerController } from './controllers/collaborators/delete-store-banner.controller';
 import { ListStoreHomeController } from './controllers/users/list-store-home.controller';
 import { ListStoreHomeService } from '@/use-cases/services/stores/list-store-home.service';
+import { EnvModule } from '@/env/env.module';
 
 @Module({
-  imports: [DatabaseModule, StorageModule, AuthModule],
+  imports: [DatabaseModule, StorageModule, AuthModule, EnvModule],
   controllers: [
     SegmentsController,
     ListSegmentsController,
@@ -189,7 +189,6 @@ import { ListStoreHomeService } from '@/use-cases/services/stores/list-store-hom
     AuthenticateService,
     RegisterCollaboratorService,
     RegisterStoreService,
-    EnvService,
     GetProfileService,
     RegisterUserAddressService,
     RegisterStoreAddressService,
