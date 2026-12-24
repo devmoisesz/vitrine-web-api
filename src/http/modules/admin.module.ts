@@ -22,6 +22,8 @@ import { RegisterSubcategoryService } from "@/use-cases/services/products/regist
 import { RegisterStoreService } from "@/use-cases/services/stores/register-store.service";
 import { SegmentsService } from "@/use-cases/services/segments/segments.service";
 import { SlugGeneratorService } from "@/use-cases/utils/generate-slug.service";
+import { DeleteStoreController } from "../controllers/admin/delete-store.controller";
+import { DeleteStoreService } from "@/use-cases/services/stores/delete-store.service";
 
 @Module({
     imports: [DatabaseModule, StorageModule, EnvModule, AuthModule],
@@ -35,6 +37,7 @@ import { SlugGeneratorService } from "@/use-cases/utils/generate-slug.service";
         RegisterSubcategoryController,
         RegisterStoreController,
         SegmentsController,
+        DeleteStoreController
     ],
     providers: [
         ActivateStoreService,
@@ -46,7 +49,8 @@ import { SlugGeneratorService } from "@/use-cases/utils/generate-slug.service";
         RegisterSubcategoryService,
         RegisterStoreService,
         SegmentsService,
-        SlugGeneratorService
+        SlugGeneratorService,
+        DeleteStoreService
     ]
 })
 export class AdminModule {}

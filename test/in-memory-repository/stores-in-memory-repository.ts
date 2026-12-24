@@ -1,4 +1,7 @@
-import { StoresRepository, type StoreWithProducts } from '@/database/repositories/stores-repository';
+import {
+  StoresRepository,
+  type StoreWithProducts,
+} from '@/database/repositories/stores-repository';
 import {
   DeliveryMethod,
   PaymentMethod,
@@ -29,7 +32,15 @@ export interface CreateStore {
 export class StoresInMemoryRepository implements StoresRepository {
   public items: Store[] = [];
 
-  constructor(private productsInMemoryRepository?: ProductsInMemoryRepository){}
+  constructor(
+    private productsInMemoryRepository?: ProductsInMemoryRepository,
+  ) {}
+
+  async delete(slug: string): Promise<void> {
+    const store = this.items.findIndex((item) => item.slug === slug)
+
+    this.items.splice(store, 1);
+  }
 
   async findMany(
     page: number,
@@ -52,7 +63,7 @@ export class StoresInMemoryRepository implements StoresRepository {
       });
     }
 
-    const total = filteredStores.length
+    const total = filteredStores.length;
 
     filteredStores.sort((a, b) => {
       return a.createdAt.getTime() - b.createdAt.getTime();
@@ -62,68 +73,73 @@ export class StoresInMemoryRepository implements StoresRepository {
 
     return {
       stores,
-      total
-    }
+      total,
+    };
   }
 
   async findManyWithProducts(
-  page: number,
-  name?: string,
-): Promise<{ stores: StoreWithProducts[]; total: number }> {
-  const pageSize = 5;
+    page: number,
+    name?: string,
+  ): Promise<{ stores: StoreWithProducts[]; total: number }> {
+    const pageSize = 5;
 
-  let filteredStores = this.items.filter((store) => {
-    if (store.status !== 'ATIVA') return false;
+    let filteredStores = this.items.filter((store) => {
+      if (store.status !== 'ATIVA') return false;
 
-    if (name) {
-      const search = name.toLowerCase();
-      const matchName = store.name.toLowerCase().includes(search);
-      const matchDescription = store.description?.toLowerCase().includes(search);
-      
-      return matchName || matchDescription;
-    }
+      if (name) {
+        const search = name.toLowerCase();
+        const matchName = store.name.toLowerCase().includes(search);
+        const matchDescription = store.description
+          ?.toLowerCase()
+          .includes(search);
 
-    return true;
-  });
+        return matchName || matchDescription;
+      }
 
-  const total = filteredStores.length;
+      return true;
+    });
 
-  const currentDate = new Date().toISOString().split('T')[0];
-  
-  filteredStores = filteredStores.sort((a, b) => {
-    const stringA = `${a.id}-${currentDate}`;
-    const stringB = `${b.id}-${currentDate}`;
-    
-    const compare = stringA.localeCompare(stringB);
-    if (compare === 0) {
-      return a.id.localeCompare(b.id);
-    }
-    return compare;
-  });
+    const total = filteredStores.length;
 
-  const startIndex = (page - 1) * pageSize;
-  const paginatedStores = filteredStores.slice(startIndex, startIndex + pageSize);
+    const currentDate = new Date().toISOString().split('T')[0];
 
-  const storesWithProducts = paginatedStores.map((store) => {
-    const storeProducts = this.productsInMemoryRepository!.items.filter(
-      (product) => product.storeId === store.id 
+    filteredStores = filteredStores.sort((a, b) => {
+      const stringA = `${a.id}-${currentDate}`;
+      const stringB = `${b.id}-${currentDate}`;
+
+      const compare = stringA.localeCompare(stringB);
+      if (compare === 0) {
+        return a.id.localeCompare(b.id);
+      }
+      return compare;
+    });
+
+    const startIndex = (page - 1) * pageSize;
+    const paginatedStores = filteredStores.slice(
+      startIndex,
+      startIndex + pageSize,
     );
 
-    const sortedProducts = storeProducts
-      .sort((a, b) => b.createdAt.getTime() - a.createdAt.getTime())
-      .slice(0, 8);
+    const storesWithProducts = paginatedStores.map((store) => {
+      const storeProducts = this.productsInMemoryRepository!.items.filter(
+        (product) => product.storeId === store.id,
+      );
+
+      const sortedProducts = storeProducts
+        .sort((a, b) => b.createdAt.getTime() - a.createdAt.getTime())
+        .slice(0, 8);
+
+      return {
+        ...store,
+        products: sortedProducts,
+      };
+    });
 
     return {
-      ...store,
-      products: sortedProducts,
+      stores: storesWithProducts,
+      total,
     };
-  });
-
-  return {
-    stores: storesWithProducts,
-    total,
-  };
-}
+  }
 
   async findAll(
     page: number,
@@ -131,7 +147,7 @@ export class StoresInMemoryRepository implements StoresRepository {
   ): Promise<{ stores: Store[]; total: number }> {
     const pageSize = 40;
 
-    let filteredStores = this.items
+    let filteredStores = this.items;
 
     if (name) {
       const searchTerm = name.toLocaleLowerCase();
@@ -146,7 +162,7 @@ export class StoresInMemoryRepository implements StoresRepository {
       });
     }
 
-    const total = filteredStores.length
+    const total = filteredStores.length;
 
     filteredStores.sort((a, b) => {
       return a.createdAt.getTime() - b.createdAt.getTime();
@@ -156,8 +172,8 @@ export class StoresInMemoryRepository implements StoresRepository {
 
     return {
       stores,
-      total
-    }
+      total,
+    };
   }
 
   async disable(slug: string): Promise<void> {
