@@ -26,7 +26,7 @@ export class RegisterOrderController {
   @ApiOperation({
     summary: 'Create order from cart',
     description:
-      'Creates a new order using the products currently in the cart.',
+      'Cria um novo pedido com os produtos que estão no carrinho.',
   })
   @ApiParam({
     name: 'cartId',

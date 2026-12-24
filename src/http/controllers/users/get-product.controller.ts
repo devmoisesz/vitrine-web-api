@@ -14,7 +14,7 @@ export class GetProductController {
   @HttpCode(200)
   @ApiOperation({
     summary: 'Get product',
-    description: 'Returns product details and its images.',
+    description: 'Retorna os detalhes do produto e suas imagens.',
   })
   @ApiOkResponse({
     type: GetProductSwaggerDto,

@@ -21,7 +21,7 @@ export class DeleteStoreLogoController {
   @ApiOperation({
     summary: 'Delete store logo',
     description:
-      'Removes the current logo image from the store.',
+      'Remove a imagem de logo atual da loja.',
   })
 
   @ApiUnauthorizedResponse({

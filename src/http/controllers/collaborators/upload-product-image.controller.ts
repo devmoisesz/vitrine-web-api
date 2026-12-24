@@ -40,7 +40,7 @@ export class UploadProductImageController {
   @ApiOperation({
     summary: 'Upload product image',
     description:
-      'Uploads an image for a product. The first uploaded image becomes the main image automatically.',
+      'Envia uma imagem para um produto. A primeira imagem enviada se torna automaticamente a imagem principal.',
   })
   @ApiConsumes('multipart/form-data')
   @ApiBody({

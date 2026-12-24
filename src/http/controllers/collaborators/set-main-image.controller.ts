@@ -18,7 +18,7 @@ export class SetMainImageController {
   @ApiOperation({
     summary: 'Set product image as main',
     description:
-      'Changes the main image of a product. The previous main image will be unset.',
+      'Altera a imagem principal de um produto. A imagem principal anterior deixará de ser definida como principal.',
   })
   @ApiNotFoundResponse({
     description: 'Product or image not found.',

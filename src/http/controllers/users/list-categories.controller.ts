@@ -14,7 +14,7 @@ export class ListCategoriesController {
   @HttpCode(200)
   @ApiOperation({
     summary: 'List categories',
-    description: 'Returns all available product categories.',
+    description: 'Retorna todas as categorias de produtos disponíveis.',
   })
   @ApiOkResponse({
     type: CategoryResponseSwaggerDto,

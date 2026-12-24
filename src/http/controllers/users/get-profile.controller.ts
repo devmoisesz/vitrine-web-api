@@ -24,7 +24,7 @@ export class GetProfileController {
   @ApiOperation({
     summary: 'Get authenticated user profile',
     description:
-      'Returns profile information from the currently authenticated user.',
+      'Retorna as informações de perfil do usuário autenticado no momento.',
   })
 
   @ApiOkResponse({

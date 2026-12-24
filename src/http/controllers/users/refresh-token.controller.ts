@@ -25,7 +25,7 @@ export class RefreshTokenController {
   @ApiOperation({
     summary: 'Refresh access token',
     description:
-      'Generates a new access token and refresh token using a valid refresh token stored in cookies.',
+      'Gera um novo access token e refresh token usando um refresh token válido armazenado nos cookies.',
   })
 
   @ApiOkResponse({

@@ -22,7 +22,7 @@ export class LogoutController {
 
   @ApiOperation({
     summary: 'Logout user',
-    description: 'Revokes the session identified by the refresh cookie and clears the cookie.',
+    description: 'Revoga a sessão identificada pelo cookie de refresh e limpa o cookie.',
   })
 
   @ApiOkResponse({

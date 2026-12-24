@@ -21,7 +21,7 @@ export class EditUserDataController {
 @ApiOperation({
   summary: 'Edit user data',
   description:
-    'Updates authenticated user name or email.',
+    'Atualiza o nome ou o e-mail do usuário autenticado.',
 })
 
 @ApiBody({

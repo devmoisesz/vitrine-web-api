@@ -31,7 +31,7 @@ export class UpdateUserAddresController {
 @ApiOperation({
   summary: 'Update user address',
   description:
-    'Updates an address belonging to the authenticated user.',
+    'Atualiza um endereço pertencente ao usuário autenticado.',
 })
 
 @ApiParam({

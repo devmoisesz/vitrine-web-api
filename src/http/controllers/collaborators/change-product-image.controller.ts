@@ -31,7 +31,7 @@ export class ChangeProductImageController {
   @ApiOperation({
     summary: 'Change product image',
     description:
-      'Replaces an existing product image with a new uploaded image.',
+      'Substitui uma imagem de produto existente por uma nova imagem enviada.',
   })
 
   @ApiConsumes('multipart/form-data')

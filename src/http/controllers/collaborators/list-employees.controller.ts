@@ -41,7 +41,7 @@ export class ListEmployeesController {
   @ApiOperation({
     summary: 'List store employees',
     description:
-      'Returns the employees registered in the authenticated owner store.',
+      'Retorna os funcionários cadastrados na loja do proprietário autenticado.',
   })
   @ApiQuery({
     name: 'page',

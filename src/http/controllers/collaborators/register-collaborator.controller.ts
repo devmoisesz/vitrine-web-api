@@ -31,7 +31,7 @@ export class RegisterCollaboratorController {
   @ApiOperation({
   summary: 'Register collaborator',
   description:
-    'Creates a new collaborator for a store.',
+    'Cria um novo colaborador para uma loja.',
 })
 
 @ApiParam({

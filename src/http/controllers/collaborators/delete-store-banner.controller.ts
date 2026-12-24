@@ -21,7 +21,7 @@ export class DeleteStoreBannerController {
   @ApiOperation({
     summary: 'Delete store Banner',
     description:
-      'Removes the current Banner image from the store.',
+      'Remove a imagem de banner atual da loja.',
   })
 
   @ApiUnauthorizedResponse({

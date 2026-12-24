@@ -19,7 +19,7 @@ export class EditSubcategoryController {
   @ApiOperation({
     summary: 'Edit subcategory',
     description:
-      'Updates an existing product subcategory. Only administrators can perform this operation.',
+      'Atualiza uma subcategoria de produtos existente. Somente administradores podem realizar esta operação.',
   })
 
   @ApiBody({

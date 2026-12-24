@@ -22,7 +22,7 @@ export class DeleteProductImageController {
    @ApiOperation({
     summary: 'Delete product image',
     description:
-      'Deletes a product image from storage. If the deleted image is the main image, another image will be selected as the new main image.',
+      'Exclui uma imagem de produto do armazenamento. Se a imagem excluída for a imagem principal, outra imagem será selecionada como a nova imagem principal.',
   })
 
   @ApiQuery({

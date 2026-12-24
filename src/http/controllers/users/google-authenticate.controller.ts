@@ -20,7 +20,7 @@ export class GoogleAuthenticateController {
   @HttpCode(200)
   @ApiOperation({
     summary: 'Authenticate with Google',
-    description: 'Authenticate user using Google OAuth ID token.',
+    description: 'Autentica o usuário usando um ID token do Google OAuth.',
   })
   @ApiBody({
     type: GoogleAuthenticateSwaggerDto,

@@ -28,7 +28,7 @@ export class ChangePasswordController {
   @HttpCode(204)
   @ApiOperation({
     summary: 'Change password',
-    description: 'Updates the authenticated user password.',
+    description: 'Atualiza a senha do usuário autenticado.',
   })
   @ApiBadRequestResponse({
     description: 'Invalid request data.',

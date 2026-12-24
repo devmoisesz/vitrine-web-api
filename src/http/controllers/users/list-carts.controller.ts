@@ -24,7 +24,7 @@ export class ListCartsController {
   @HttpCode(200)
   @ApiOperation({
     summary: 'List user carts',
-    description: 'Returns all carts belonging to the authenticated user.',
+    description: 'Retorna todos os carrinhos pertencentes ao usuário autenticado.',
   })
   @ApiQuery({
     name: 'page',

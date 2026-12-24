@@ -24,7 +24,7 @@ export class ListAllStoresController {
   @ApiOperation({
     summary: 'List All stores',
     description:
-      'Returns a paginated list of stores. Optionally filter by store name.',
+      'Retorna uma lista paginada de lojas. É possível filtrar pelo nome da loja.',
   })
   @ApiQuery({
     name: 'name',

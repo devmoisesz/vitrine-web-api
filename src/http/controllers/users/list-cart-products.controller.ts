@@ -17,7 +17,7 @@ export class ListCartProductsController {
   @HttpCode(200)
   @ApiOperation({
     summary: 'List cart products',
-    description: 'Returns all products from a specific cart.',
+    description: 'Retorna todos os produtos de um carrinho específico.',
   })
   @ApiParam({
     name: 'cartId',

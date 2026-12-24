@@ -22,7 +22,7 @@ export class DeleteProductController {
   @ApiOperation({
     summary: 'Delete product',
     description:
-      'Deletes a product and removes all associated images from storage.',
+      'Exclui um produto e remove do armazenamento todas as imagens associadas.',
   })
 
   @ApiUnauthorizedResponse({

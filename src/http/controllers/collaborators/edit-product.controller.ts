@@ -31,7 +31,7 @@ export class EditProductController {
   @ApiOperation({
     summary: 'Edit product data',
     description:
-      'Updates product information such as name, price, stock, category, subcategory, sizes and tags.',
+      'Atualiza informações do produto, como nome, preço, estoque, categoria, subcategoria, tamanhos e tags.',
   })
 
   @ApiBody({

@@ -21,7 +21,7 @@ export class EditStoreDataController {
   @ApiOperation({
     summary: 'Edit store data',
     description:
-      'Updates authenticated store owner store information.',
+      'Atualiza as informações da loja do proprietário autenticado.',
   })
 
   @ApiBody({

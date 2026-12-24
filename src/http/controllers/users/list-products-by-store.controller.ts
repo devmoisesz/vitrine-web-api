@@ -16,7 +16,7 @@ export class ListProductsByStoreController {
   @ApiOperation({
     summary: 'List products by store',
     description:
-      'Returns all products from a specific store with optional filters and pagination.',
+      'Retorna todos os produtos de uma loja específica, com filtros opcionais e paginação.',
   })
   @ApiParam({
     name: 'slug',

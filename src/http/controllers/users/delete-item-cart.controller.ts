@@ -16,7 +16,7 @@ export class DeleteItemCartController {
   @HttpCode(204)
   @ApiOperation({
     summary: 'Delete cart item',
-    description: 'Removes a product item from the cart.',
+    description: 'Remove um produto do carrinho.',
   })
   @ApiUnauthorizedResponse({
     description: 'Invalid authentication credentials.',

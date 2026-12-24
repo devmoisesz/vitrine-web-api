@@ -23,7 +23,7 @@ export class RegisterUserAddressController {
   
   @ApiOperation({
     summary: 'Register user address',
-    description: 'Creates a new address for the authenticated user.',
+    description: 'Cria um novo endereço para o usuário autenticado.',
   })
 
   @ApiBody({

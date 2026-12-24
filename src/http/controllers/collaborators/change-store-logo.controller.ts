@@ -31,7 +31,7 @@ export class ChangeStoreLogoController {
   @ApiOperation({
     summary: 'Change store logo',
     description:
-      'Replaces the current store logo with a new image.',
+      'Substitui o logo atual da loja por uma nova imagem.',
   })
 
   @ApiConsumes('multipart/form-data')

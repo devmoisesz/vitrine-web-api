@@ -22,7 +22,7 @@ export class RegisterStoreAddressController {
 @ApiOperation({
   summary: 'Register store address',
   description:
-    'Creates a new address for a store.',
+    'Cria um novo endereço para uma loja.',
 })
 
 @ApiParam({

@@ -18,7 +18,7 @@ export class ListOrdersController {
   @HttpCode(200)
   @ApiOperation({
     summary: 'List user orders',
-    description: 'Returns all orders created by the authenticated user.',
+    description: 'Retorna todos os pedidos criados pelo usuário autenticado.',
   })
   @ApiQuery({
     name: 'page',

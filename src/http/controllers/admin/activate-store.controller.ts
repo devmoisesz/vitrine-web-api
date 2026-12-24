@@ -16,7 +16,7 @@ export class ActivateStoreController {
   @ApiOperation({
     summary: 'Activate store',
     description:
-      'Activates an existing store. Only administrators can perform this operation.',
+      'Ativa uma loja existente. Somente administradores podem realizar esta operação.',
   })
 
   @ApiParam({
