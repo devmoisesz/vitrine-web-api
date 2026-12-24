@@ -40,7 +40,7 @@ export class RegisterProductController {
   @ApiOperation({
     summary: 'Register product',
     description:
-      'Creates a new product for an authenticated store employee or owner.',
+      'Cria um novo produto para um funcionário ou proprietário de loja autenticado.',
   })
   @ApiBody({
     type: RegisterProductBodySwaggerDto,

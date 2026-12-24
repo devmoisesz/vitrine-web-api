@@ -27,7 +27,7 @@ export class CreateAccountController {
   @ApiOperation({
     summary: 'Create account',
     description:
-      'Creates a new user account using a unique email address and password.',
+      'Cria uma nova conta de usuário com um endereço de e-mail exclusivo e uma senha.',
   })
 
   @ApiBody({

@@ -17,7 +17,7 @@ export class DeactivateStoreController {
   @ApiOperation({
     summary: 'Deactivate store',
     description:
-      'Deactivates an existing store. Only administrators can perform this operation.',
+      'Desativa uma loja existente. Somente administradores podem realizar esta operação.',
   })
 
   @ApiParam({

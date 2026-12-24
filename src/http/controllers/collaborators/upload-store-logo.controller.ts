@@ -38,7 +38,7 @@ export class UploadStoreLogoController {
   @UseInterceptors(FileInterceptor('file'))
   @ApiOperation({
     summary: 'Upload store logo',
-    description: 'Uploads a logo image for a store.',
+    description: 'Envia uma imagem de logo para uma loja.',
   })
   @ApiConsumes('multipart/form-data')
   @ApiBody({

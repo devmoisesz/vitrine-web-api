@@ -19,7 +19,7 @@ export class RegisterCategoryController {
   @ApiOperation({
     summary: 'Register category',
     description:
-      'Creates a new product category.',
+      'Cria uma nova categoria de produtos.',
   })
 
   @ApiBody({

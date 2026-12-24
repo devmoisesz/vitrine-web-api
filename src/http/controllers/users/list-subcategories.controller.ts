@@ -14,7 +14,7 @@ export class ListSubcategoriesController {
   @HttpCode(200)
   @ApiOperation({
     summary: 'List subcategories',
-    description: 'Returns all subcategories. Optionally filter by category.',
+    description: 'Retorna todas as subcategorias. É possível filtrar por categoria.',
   })
   @ApiQuery({
     name: 'categoryId',

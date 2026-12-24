@@ -29,7 +29,7 @@ export class EditSelectedProductController {
   @HttpCode(204)
   @ApiOperation({
     summary: 'Update cart item',
-    description: 'Updates quantity or selected size of a product in the cart.',
+    description: 'Atualiza a quantidade ou o tamanho selecionado de um produto no carrinho.',
   })
   @ApiBody({
     type: UpdateCartItemBodySwaggerDto,

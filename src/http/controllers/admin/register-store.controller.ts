@@ -23,7 +23,7 @@ export class RegisterStoreController {
   @ApiOperation({
   summary: 'Register store',
   description:
-    'Creates a new store and assigns an owner collaborator.',
+    'Cria uma nova loja e atribui um colaborador como proprietário.',
 })
 
 @ApiBody({

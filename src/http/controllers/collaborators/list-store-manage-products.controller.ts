@@ -37,7 +37,7 @@ export class ListStoreManageProductsController {
   @ApiOperation({
     summary: 'List store manage products',
     description:
-      'Returns all products from a specific store for management, with optional filters and pagination.',
+      'Retorna todos os produtos de uma loja específica para gerenciamento, com filtros opcionais e paginação.',
   })
   @ApiParam({
     name: 'slug',

@@ -15,7 +15,7 @@ export class ListProductsController {
   @HttpCode(200)
   @ApiOperation({
     summary: 'List products',
-    description: 'Returns products with optional filters and pagination.',
+    description: 'Retorna produtos com filtros opcionais e paginação.',
   })
   @ApiOkResponse({
     type: ProductResponseSwaggerDto,

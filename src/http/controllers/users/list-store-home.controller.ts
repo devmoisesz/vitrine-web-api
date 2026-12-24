@@ -21,7 +21,7 @@ export class ListStoreHomeController {
   @ApiOperation({
     summary: 'List store Home',
     description:
-      'Returns a paginated list of stores. Optionally filter by store name.',
+      'Retorna uma lista paginada de lojas. É possível filtrar pelo nome da loja.',
   })
   @ApiQuery({
     name: 'name',

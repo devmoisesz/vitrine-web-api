@@ -31,7 +31,7 @@ export class ChangeStoreBannerController {
   @ApiOperation({
     summary: 'Change store banner',
     description:
-      'Replaces the current store banner with a new image.',
+      'Substitui o banner atual da loja por uma nova imagem.',
   })
 
   @ApiConsumes('multipart/form-data')

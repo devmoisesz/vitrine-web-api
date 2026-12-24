@@ -30,7 +30,7 @@ export class AddProductToCartController {
   @ApiOperation({
     summary: 'Add product to cart',
     description:
-      'Adds a product with selected quantity and size to the user cart.',
+      'Adiciona um produto ao carrinho do usuário com a quantidade e o tamanho selecionados.',
   })
   @ApiBody({
     type: AddProductToCartBodySwaggerDto,

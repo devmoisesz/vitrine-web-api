@@ -38,7 +38,7 @@ export class UploadStoreBannerController {
   @UseInterceptors(FileInterceptor('file'))
   @ApiOperation({
     summary: 'Upload store banner',
-    description: 'Uploads a banner image for a store.',
+    description: 'Envia uma imagem de banner para uma loja.',
   })
   @ApiConsumes('multipart/form-data')
   @ApiBody({

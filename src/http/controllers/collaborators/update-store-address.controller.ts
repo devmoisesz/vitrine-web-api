@@ -38,7 +38,7 @@ export class UpdateStoreAddresController {
   @HttpCode(204)
   @ApiOperation({
     summary: 'Update store address',
-    description: 'Updates the address information of a store.',
+    description: 'Atualiza as informações de endereço de uma loja.',
   })
   @ApiBody({
     type: UpdateAddressSwaggerDto,

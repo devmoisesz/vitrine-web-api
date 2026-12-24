@@ -1,19 +1,33 @@
 import { BadRequestException, Injectable } from '@nestjs/common';
 import { PrismaService } from '../prisma.service';
 import { Prisma, Store } from '@prisma/client';
-import { StoresRepository, type StoreWithProducts, type StoreWithSegments } from '@/database/repositories/stores-repository';
+import {
+  StoresRepository,
+  type StoreWithProducts,
+  type StoreWithSegments,
+} from '@/database/repositories/stores-repository';
 
-const segmentInclude = { storeSegments: { include: { segment: true } } } as const;
+const segmentInclude = {
+  storeSegments: { include: { segment: true } },
+} as const;
 
 @Injectable()
 export class PrismaStoresRepository implements StoresRepository {
   constructor(private readonly prisma: PrismaService) {}
 
+  async delete(slug: string): Promise<void> {
+    await this.prisma.store.delete({
+      where: {
+        slug
+      }
+    })
+  }
+
   async findMany(
     page: number,
     name?: string,
     segmentSlugs?: string[],
-  ): Promise<{ stores: StoreWithSegments[], total: number }> {
+  ): Promise<{ stores: StoreWithSegments[]; total: number }> {
     const pageSize = 20;
 
     const where: Prisma.StoreWhereInput = {
@@ -44,31 +58,35 @@ export class PrismaStoresRepository implements StoresRepository {
   }
 
   async findManyWithProducts(
-  page: number,
-  name?: string,
-): Promise<{ stores: StoreWithProducts[], total: number }> {
-  const pageSize = 5;
+    page: number,
+    name?: string,
+  ): Promise<{ stores: StoreWithProducts[]; total: number }> {
+    const pageSize = 5;
 
-  const where: Prisma.StoreWhereInput = {
-    status: 'ATIVA',
-    OR: name
-      ? [
-          { name: { contains: name, mode: 'insensitive' } },
-          { description: { contains: name, mode: 'insensitive' } },
-        ]
-      : undefined,
-  };
+    const where: Prisma.StoreWhereInput = {
+      status: 'ATIVA',
+      OR: name
+        ? [
+            { name: { contains: name, mode: 'insensitive' } },
+            { description: { contains: name, mode: 'insensitive' } },
+          ]
+        : undefined,
+    };
 
-  const storeIds = await this.prisma.$queryRaw<{ id: string }[]>`
+    const storeIds = await this.prisma.$queryRaw<{ id: string }[]>`
     SELECT "id"
     FROM "stores"
     WHERE "status" = 'ATIVA'
-    ${name ? Prisma.sql`
+    ${
+      name
+        ? Prisma.sql`
       AND (
         "name" ILIKE ${`%${name}%`}
         OR "description" ILIKE ${`%${name}%`}
       )
-    ` : Prisma.empty}
+    `
+        : Prisma.empty
+    }
     ORDER BY
       MD5("id"::text || CURRENT_DATE::text),
       "id"
@@ -76,53 +94,51 @@ export class PrismaStoresRepository implements StoresRepository {
     OFFSET ${(page - 1) * pageSize}
   `;
 
-  const stores = await this.prisma.store.findMany({
-    where: {
-      id: {
-        in: storeIds.map(store => store.id),
-      },
-    },
-    include: {
-      ...segmentInclude,
-      products: {
-        where: {
-          status: 'ATIVO',
+    const stores = await this.prisma.store.findMany({
+      where: {
+        id: {
+          in: storeIds.map((store) => store.id),
         },
-        take: 8,
-        orderBy: {
-        createdAt: 'desc',
       },
       include: {
-        products_images: {
+        ...segmentInclude,
+        products: {
           where: {
-            is_main: true
-          }
-        }
-      }
-      }
-    },
-  });
+            status: 'ATIVO',
+          },
+          take: 8,
+          orderBy: {
+            createdAt: 'desc',
+          },
+          include: {
+            products_images: {
+              where: {
+                is_main: true,
+              },
+            },
+          },
+        },
+      },
+    });
 
-  const storesMap = new Map(
-    stores.map(store => [store.id, store]),
-  );
+    const storesMap = new Map(stores.map((store) => [store.id, store]));
 
-  const orderedStores = storeIds
-    .map(({ id }) => storesMap.get(id))
-    .filter((store) => store !== undefined);
+    const orderedStores = storeIds
+      .map(({ id }) => storesMap.get(id))
+      .filter((store) => store !== undefined);
 
-  const total = await this.prisma.store.count({ where });
+    const total = await this.prisma.store.count({ where });
 
-  return {
-    stores: orderedStores,
-    total,
-  };
-}
+    return {
+      stores: orderedStores,
+      total,
+    };
+  }
 
   async findAll(
     page: number,
     name?: string,
-  ): Promise<{ stores: Store[], total: number }> {
+  ): Promise<{ stores: Store[]; total: number }> {
     const pageSize = 20;
 
     const where: Prisma.StoreWhereInput = {
@@ -150,34 +166,58 @@ export class PrismaStoresRepository implements StoresRepository {
     return { stores, total };
   }
 
-  async create(data: Prisma.StoreUncheckedCreateInput, segmentIds?: string[]): Promise<Store> {
+  async create(
+    data: Prisma.StoreUncheckedCreateInput,
+    segmentIds?: string[],
+  ): Promise<Store> {
     try {
       return await this.prisma.store.create({
-        data: { ...data, ...(segmentIds ? { storeSegments: { create: segmentIds.map(segmentId => ({ segmentId })) } } : {}) },
+        data: {
+          ...data,
+          ...(segmentIds
+            ? {
+                storeSegments: {
+                  create: segmentIds.map((segmentId) => ({ segmentId })),
+                },
+              }
+            : {}),
+        },
       });
-    } catch (error) { this.handleSegmentAssignmentError(error); }
+    } catch (error) {
+      this.handleSegmentAssignmentError(error);
+    }
   }
 
   async save(store: Store, segmentIds?: string[]): Promise<Store> {
     // findBySlug includes relations for public display; never write those objects as scalar data.
     const { storeSegments: _segments, ...data } = store as StoreWithSegments;
-    try { return await this.prisma.store.update({
-      where: {
-        id: store.id,
-      },
-      data: {
-        ...data,
-        ...(segmentIds !== undefined ? { storeSegments: {
-          deleteMany: {},
-          create: segmentIds.map(segmentId => ({ segmentId })),
-        } } : {}),
-      },
-    }); } catch (error) { this.handleSegmentAssignmentError(error); }
+    try {
+      return await this.prisma.store.update({
+        where: {
+          id: store.id,
+        },
+        data: {
+          ...data,
+          ...(segmentIds !== undefined
+            ? {
+                storeSegments: {
+                  deleteMany: {},
+                  create: segmentIds.map((segmentId) => ({ segmentId })),
+                },
+              }
+            : {}),
+        },
+      });
+    } catch (error) {
+      this.handleSegmentAssignmentError(error);
+    }
   }
 
   private handleSegmentAssignmentError(error: unknown): never {
     if ((error as { code?: string })?.code === 'P2003') {
-      throw new BadRequestException('Um segmento não está mais disponível. Atualize a lista e tente novamente.');
+      throw new BadRequestException(
+        'Um segmento não está mais disponível. Atualize a lista e tente novamente.',
+      );
     }
     throw error;
   }

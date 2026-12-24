@@ -19,7 +19,7 @@ export class RegisterSubcategoryController {
   @ApiOperation({
     summary: 'Register subcategory',
     description:
-      'Creates a new subcategory linked to an existing category.',
+      'Cria uma nova subcategoria vinculada a uma categoria existente.',
   })
 
   @ApiBody({

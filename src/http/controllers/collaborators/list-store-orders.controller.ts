@@ -35,7 +35,7 @@ export class ListStoreOrdersController {
   @ApiOperation({
     summary: 'List store orders',
     description:
-      'Returns all orders from an authenticated store employee or owner.',
+      'Retorna todos os pedidos de uma loja para um funcionário ou proprietário autenticado.',
   })
   @ApiQuery({
     name: 'page',

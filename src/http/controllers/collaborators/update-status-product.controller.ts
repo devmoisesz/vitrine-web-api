@@ -32,7 +32,7 @@ export class UpdateStatusProductController {
   @ApiOperation({
   summary: 'Update product status',
   description:
-    'Changes the product availability status between active and inactive.',
+    'Altera o status de disponibilidade do produto entre ativo e inativo.',
 })
 @ApiBody({
   type: UpdateProductStatusSwaggerDto,

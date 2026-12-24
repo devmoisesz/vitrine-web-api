@@ -22,7 +22,7 @@ export class ListUserAddressesController {
 @ApiOperation({
   summary: 'List user addresses',
   description:
-    'Returns a paginated list of addresses from the authenticated user.',
+    'Retorna uma lista paginada de endereços do usuário autenticado.',
 })
 
 @ApiQuery({

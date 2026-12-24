@@ -18,7 +18,7 @@ export class DeleteEmployeeController {
   @ApiOperation({
     summary: 'Delete employee',
     description:
-      'Removes an employee from the store.',
+      'Remove um funcionário da loja.',
   })
 
   @ApiUnauthorizedResponse({

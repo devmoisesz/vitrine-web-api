@@ -32,7 +32,7 @@ export class ListOrderProductsController {
   @HttpCode(200)
   @ApiOperation({
     summary: 'List order products',
-    description: 'Returns all products from a specific order.',
+    description: 'Retorna todos os produtos de um pedido específico.',
   })
   @ApiParam({
     name: 'orderId',
